@@ -1,5 +1,7 @@
-torch==2.0.0
-torchvision==0.15.0
-Pillow==9.5.0
-numpy==1.24.0
-matplotlib==3.7.0
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+Pillow==11.0.0
+numpy==2.4.0
+matplotlib==3.10.0
+sympy==1.13.1

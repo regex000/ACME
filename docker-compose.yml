@@ -8,7 +8,8 @@ services:
     container_name: acme-jersey-recognition
     image: acme-jersey-recognition:latest
     
-    # Resource limits
+    # GPU support
+    runtime: nvidia
     deploy:
       resources:
         limits:
@@ -17,6 +18,10 @@ services:
         reservations:
           cpus: '1'
           memory: 1.5G
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
     
     # Volume mounts
     volumes:

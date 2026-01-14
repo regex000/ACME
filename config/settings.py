@@ -5,7 +5,7 @@ from pathlib import Path
 
 @dataclass
 class DataConfig:
-    root: Path = Path("/app/data")
+    root: Path = Path("e:/trainn/ACME/data")
     jersey_classes: list = None
     num_digits: int = 10
     
@@ -27,8 +27,8 @@ class ModelConfig:
 
 @dataclass
 class TrainingConfig:
-    batch_size: int = 16
-    epochs: int = 50
+    batch_size: int = 4
+    epochs: int = 3
     learning_rate: float = 1e-3
     val_split: float = 0.8
     early_stop_patience: int = 10
@@ -36,8 +36,8 @@ class TrainingConfig:
 
 @dataclass
 class PathConfig:
-    model: Path = Path("/app/model.pth")
-    results: Path = Path("/app/results")
+    model: Path = Path("e:/trainn/ACME/model.pth")
+    results: Path = Path("e:/trainn/ACME/results")
     
     def __post_init__(self):
         self.results.mkdir(parents=True, exist_ok=True)

@@ -1,5 +1,5 @@
 # Optimized single-stage build for Jersey Number Recognition System
-FROM python:3.11-slim
+FROM nvidia/cuda:12.1.1-runtime-ubuntu22.04
 
 # Set working directory
 WORKDIR /app
@@ -12,13 +12,16 @@ ENV PATH="/opt/venv/bin:$PATH" \
     MPLBACKEND=Agg \
     PIP_NO_CACHE_DIR=1
 
-# Install system dependencies
+# Install system dependencies including Python
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
+    python3.11 \
+    python3.11-venv \
+    python3.11-dev \
     build-essential \
     libgomp1 \
-    libjpeg62-turbo \
-    libpng16-16 \
+    libjpeg-turbo-progs \
+    libpng-dev \
     && apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
@@ -26,7 +29,7 @@ RUN apt-get update && \
 COPY requirements.txt .
 
 # Create virtual environment and install dependencies
-RUN python -m venv /opt/venv && \
+RUN python3.11 -m venv /opt/venv && \
     /opt/venv/bin/pip install --upgrade pip setuptools wheel && \
     /opt/venv/bin/pip install -r requirements.txt
 

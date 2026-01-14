@@ -86,9 +86,11 @@ class PyTorchDataAdapter(DataPort):
     
     def load_train_data(self) -> tuple:
         train_ds = JerseySequenceDataset(split="train")
+        val_ds = JerseySequenceDataset(split="val")
         batch_size = Config.training.batch_size
         train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True)
-        return train_loader, None
+        val_loader = DataLoader(val_ds, batch_size=batch_size, shuffle=False)
+        return train_loader, val_loader
     
     def load_val_data(self) -> tuple:
         val_ds = JerseySequenceDataset(split="val")

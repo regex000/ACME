@@ -112,22 +112,32 @@ class PyTorchModelAdapter(ModelPort):
         with torch.no_grad():
             for batch in loader:
                 seq = batch['sequence'].to(self.device)
-                d1, d2 = batch['digit1'].item(), batch['digit2'].item()
-                label = batch['label'][0]
+                d1_batch = batch['digit1'].to(self.device)
+                d2_batch = batch['digit2'].to(self.device)
+                labels = batch['label']
                 
                 pred1, pred2 = self.model(seq)
-                pred_d1, pred_d2 = pred1.argmax(1).item(), pred2.argmax(1).item()
+                pred_d1_batch = pred1.argmax(1)
+                pred_d2_batch = pred2.argmax(1)
                 
-                predicted = f"{pred_d1}{pred_d2}"
-                correct = (pred_d1 == d1) and (pred_d2 == d2)
-                
-                results['correct'] += int(correct)
-                results['total'] += 1
-                results['predictions'].append({
-                    'predicted': predicted,
-                    'actual': label,
-                    'correct': correct
-                })
+                # Process each item in the batch
+                for i in range(seq.size(0)):
+                    d1 = d1_batch[i].item()
+                    d2 = d2_batch[i].item()
+                    pred_d1 = pred_d1_batch[i].item()
+                    pred_d2 = pred_d2_batch[i].item()
+                    label = labels[i]
+                    
+                    predicted = f"{pred_d1}{pred_d2}"
+                    correct = (pred_d1 == d1) and (pred_d2 == d2)
+                    
+                    results['correct'] += int(correct)
+                    results['total'] += 1
+                    results['predictions'].append({
+                        'predicted': predicted,
+                        'actual': label,
+                        'correct': correct
+                    })
         
         accuracy = results['correct'] / results['total']
         return accuracy, results

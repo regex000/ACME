@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+.venv/
+env/
+ENV/
+
+# Project Specific
+data/
+model.pth
+results/
+E:/temp/
+
+# Utilities & Reports
+check_cuda.py
+VERIFICATION_REPORT.md
+SUBMISSION_CHECKLIST.md
+
+# OS & IDEs
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker (already has .dockerignore, but good to keep clean)
+.docker/
