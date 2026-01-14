@@ -1,0 +1,55 @@
+version: '3.9'
+
+services:
+  acme-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: acme-jersey-recognition
+    image: acme-jersey-recognition:latest
+    
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 3G
+        reservations:
+          cpus: '1'
+          memory: 1.5G
+    
+    # Volume mounts
+    volumes:
+      - ./data:/app/data:ro
+      - ./results:/app/results:rw
+      - ./config:/app/config:ro
+      - ./scripts:/app/scripts:ro
+      - torch_cache:/app/.torch
+    
+    # Environment variables
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TORCH_HOME=/app/.torch
+      - MPLBACKEND=Agg
+    
+    # Logging
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
+    # Restart policy
+    restart: on-failure:3
+    
+    # Network
+    networks:
+      - acme-network
+
+volumes:
+  torch_cache:
+    driver: local
+
+networks:
+  acme-network:
+    driver: bridge
